@@ -11,7 +11,7 @@ import { loadDocument } from '#cli/headless'
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
 const RASTER_FORMATS = ['PNG', 'JPG', 'WEBP']
-const ALL_FORMATS = [...RASTER_FORMATS, 'SVG', 'PDF', 'JSX', 'FIG']
+const ALL_FORMATS = [...RASTER_FORMATS, 'SVG', 'PDF', 'JSX', 'FIG', 'PENPOT']
 const JSX_STYLES = ['openpencil', 'tailwind']
 
 interface ExportArgs {
@@ -62,7 +62,7 @@ async function exportViaApp(format: string, args: ExportArgs) {
     return
   }
 
-  if (format === 'JSX' || format === 'FIG') {
+  if (format === 'JSX' || format === 'FIG' || format === 'PENPOT') {
     printError(`${format} export is only available in file mode right now.`)
     process.exit(1)
   }
@@ -144,7 +144,9 @@ async function exportFromFile(format: string, args: ExportArgs) {
 }
 
 export default defineCommand({
-  meta: { description: 'Export a document to PNG, JPG, WEBP, SVG, PDF, JSX, or .fig' },
+  meta: {
+    description: 'Export a document to PNG, JPG, WEBP, SVG, PDF, JSX, .fig, or .penpot'
+  },
   args: {
     file: {
       type: 'positional',
@@ -160,7 +162,7 @@ export default defineCommand({
     format: {
       type: 'string',
       alias: 'f',
-      description: 'Export format: png, jpg, webp, svg, pdf, jsx, fig (default: png)',
+      description: 'Export format: png, jpg, webp, svg, pdf, jsx, fig, penpot (default: png)',
       default: 'png'
     },
     scale: { type: 'string', alias: 's', description: 'Export scale (default: 1)', default: '1' },
@@ -190,9 +192,16 @@ export default defineCommand({
     height: { type: 'string', description: 'Thumbnail height (default: 1080)', default: '1080' }
   },
   async run({ args }) {
-    const format = args.format.toUpperCase() as RasterExportFormat | 'SVG' | 'JSX' | 'FIG'
+    const format = args.format.toUpperCase() as
+      | RasterExportFormat
+      | 'SVG'
+      | 'JSX'
+      | 'FIG'
+      | 'PENPOT'
     if (!ALL_FORMATS.includes(format)) {
-      printError(`Invalid format "${args.format}". Use png, jpg, webp, svg, pdf, jsx, or fig.`)
+      printError(
+        `Invalid format "${args.format}". Use png, jpg, webp, svg, pdf, jsx, fig, or penpot.`
+      )
       process.exit(1)
     }
 

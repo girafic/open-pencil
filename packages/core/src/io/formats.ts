@@ -2,6 +2,7 @@ import { sceneNodeToJSX, selectionToJSX } from '#core/design-jsx'
 
 import { exportFigFile, parseFigFile } from './formats/fig'
 import { parsePenFile } from './formats/pen'
+import { parsePenpotFile, writePenpotFile } from './formats/penpot'
 import { headlessRenderNodes, renderNodesToImage, type RasterExportFormat } from './formats/raster'
 import { renderNodesToSVG } from './formats/svg'
 import { extractExportGraph, findPageId } from './subgraph'
@@ -212,6 +213,49 @@ export const penFormat: IOFormatAdapter = {
   }
 }
 
+export const penpotFormat: IOFormatAdapter = {
+  id: 'penpot',
+  label: 'Penpot Document',
+  role: 'interchange-document',
+  category: 'document',
+  extensions: ['penpot'],
+  mimeTypes: ['application/zip', 'application/octet-stream'],
+  support: {
+    readDocument: true,
+    writeDocument: true,
+    exportDocument: true,
+    exportPage: true,
+    exportSelection: true,
+    exportNode: true
+  },
+  matchesFile(fileName) {
+    return lowerExt(fileName) === 'penpot'
+  },
+  async readDocument(input) {
+    const graph = parsePenpotFile(input.data)
+    return { graph, sourceFormat: 'penpot' }
+  },
+  async writeDocument(graph) {
+    const data = await writePenpotFile(graph)
+    return {
+      format: 'penpot',
+      mimeType: 'application/zip',
+      extension: 'penpot',
+      data
+    }
+  },
+  async exportContent(request) {
+    const extracted = extractExportGraph(request.graph, request.target)
+    const data = await writePenpotFile(extracted.graph)
+    return {
+      format: 'penpot',
+      mimeType: 'application/zip',
+      extension: 'penpot',
+      data
+    }
+  }
+}
+
 export const pngFormat = rasterFormat('PNG')
 export const jpgFormat = rasterFormat('JPG')
 export const webpFormat = rasterFormat('WEBP')
@@ -319,6 +363,7 @@ export const jsxFormat: IOFormatAdapter = {
 export const BUILTIN_IO_FORMATS: IOFormatAdapter[] = [
   figFormat,
   penFormat,
+  penpotFormat,
   pngFormat,
   jpgFormat,
   webpFormat,

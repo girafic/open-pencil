@@ -4,6 +4,7 @@ export {
   BUILTIN_IO_FORMATS,
   figFormat,
   penFormat,
+  penpotFormat,
   pngFormat,
   jpgFormat,
   webpFormat,
@@ -12,6 +13,7 @@ export {
 } from './formats'
 export { exportFigFile, parseFigFile, readFigFile } from './formats/fig'
 export { parsePenFile, readPenFile } from './formats/pen'
+export { parsePenpotFile, readPenpotFile, writePenpotFile } from './formats/penpot'
 export { sceneNodeToJSX, selectionToJSX, type JSXFormat } from './formats/jsx'
 export {
   computeContentBounds,

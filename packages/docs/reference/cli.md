@@ -90,7 +90,7 @@ open-pencil variables [file] [options]
 
 ## export
 
-Export to PNG, JPG, WEBP, SVG, or JSX.
+Export to PNG, JPG, WEBP, SVG, PDF, JSX, FIG, or PENPOT.
 
 ```sh
 open-pencil export [file] [options]
@@ -98,7 +98,7 @@ open-pencil export [file] [options]
 
 | Option | Alias | Description |
 |--------|-------|-------------|
-| `--format` | `-f` | `png` (default), `jpg`, `webp`, `svg`, `jsx` |
+| `--format` | `-f` | `png` (default), `jpg`, `webp`, `svg`, `pdf`, `jsx`, `fig`, `penpot` |
 | `--output` | `-o` | Output file path (default: `<name>.<format>`) |
 | `--scale` | `-s` | Export scale (default: 1) |
 | `--quality` | `-q` | Quality 0–100, JPG/WEBP only (default: 90) |
